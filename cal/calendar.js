@@ -9,7 +9,7 @@ const addDays = (day, n) => { const d = new Date(`${day}T12:00:00Z`); d.setUTCDa
 const dayName = (day, opts) => new Intl.DateTimeFormat('fr-FR', { timeZone: 'UTC', ...opts }).format(new Date(`${day}T12:00:00Z`));
 const COLORS = { cy: '#e64980', lou: '#1c7ed6', sasha: '#f59f00', kai: '#37b24d' };
 const KIND = { remix: 'remix', new: 'nouvelle', story: 'story' };
-const hookTxt = h => h ? `${h.before} → ${h.after}` : '';
+const hookTxt = h => h ? `${h.id ? '[' + h.id + '] ' : ''}${h.before} → ${h.after}` : '';
 const api = (path, body) => fetch('/api/' + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) }).then(r => r.json());
 
 const ui = { view: 'week', anchor: nyDay(new Date()), account: '', data: null, avv: Date.now() };
