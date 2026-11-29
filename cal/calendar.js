@@ -85,10 +85,18 @@ function week() {
     const g = (ui.data.grid && ui.data.grid[day]) || [];
     const stT = ui.data.storyTime || '10:00', stIso = nyToIso(day, stT), stN = items.filter(i => i.type === 'story' && (i.status === 'published' || i.status === 'planned')).length, stTot = ui.account ? 1 : ui.data.accounts.length;
     const storyRow = `<div class="hr story-row ${stN >= stTot ? (items.some(i => i.type === 'story' && i.status === 'planned') ? 'prog' : 'full') : stN ? 'part' : 'empty'}" title="${items.some(i => i.type === 'story' && i.status === 'planned') ? 'Stories programmées : publiées automatiquement par NOX Studio' : 'Stories publiées'}"><b>${stT}</b><small>${hm(stIso, BE)} BE · STORY</small><span>${stN}/${stTot}</span></div>`;
-    const hoursBox = g.length ? `<div class="hours">${storyRow}${g.map(h => { const n = items.filter(i => i.type !== 'story' && Math.abs(new Date(i.at) - new Date(h.at)) < 30 * 60000).length, tot = ui.account ? 1 : ui.data.accounts.length; return `<div class="hr ${n >= tot ? 'full' : n ? 'part' : 'empty'}"><b>${h.hour}</b><small>${hm(h.at, BE)} BE</small><span>${n}/${tot}</span></div>`; }).join('')}</div>` : '';
-    const showFree = ui.account ? free.map(freeCard).join('') : (free.length ? `<div class="free-sum">${free.length} créneaux libres</div>` : '');
+    const nyH = iso => new Intl.DateTimeFormat('en-US', { timeZone: NY, hour: '2-digit', hourCycle: 'h23' }).format(new Date(iso));
+    const reels = items.filter(i => i.type !== 'story'), tot = ui.account ? 1 : ui.data.accounts.length;
+    const rowsMap = {}; for (const h of g) rowsMap[h.hour.slice(0, 2)] = { hour: h.hour, at: h.at, grid: true };
+    for (const i of reels) { const hh = nyH(i.at); if (!rowsMap[hh]) rowsMap[hh] = { hour: hh + ':00', at: i.at, grid: false }; }
+    const rows = Object.keys(rowsMap).sort().map(k => rowsMap[k]);
+    const accs = ui.account ? ui.data.accounts.filter(a => a.short === ui.account) : ui.data.accounts;
+    const dayFull = accs.length && accs.every(a => reels.filter(i => i.account === a.short).length >= (a.perDay || 5));
+    const hoursBox = rows.length ? `<div class="hours">${storyRow}${rows.map(h => { const n = reels.filter(i => nyH(i.at) === h.hour.slice(0, 2)).length; if (!n && dayFull) return `<div class="hr" style="opacity:.45;background:transparent;border:1px dashed #ccc;color:#888" title="Créneau non utilisé : les 5 Reels de chaque compte sont placés à d'autres heures"><b>${h.hour}</b><small>${hm(h.at, BE)} BE</small><span>non utilisé</span></div>`; return `<div class="hr ${n >= tot ? 'full' : n ? 'part' : 'empty'}"${h.grid ? '' : ' title="Heure hors grille, ajoutée automatiquement"'}><b>${h.hour}${h.grid ? '' : ' +'}</b><small>${hm(h.at, BE)} BE</small><span>${n}/${tot}</span></div>`; }).join('')}</div>` : '';
+    const perAcc = `<div class="chips" style="display:flex;flex-wrap:wrap;gap:4px;margin:6px 0">${accs.map(a => { const n = reels.filter(i => i.account === a.short).length, want = a.perDay || 5; return `<span class="chip ${n >= want ? 'full' : n === 0 ? 'none' : ''}" title="Reels publiés + programmés ce jour">${esc(a.short)} ${n}/${want}</span>`; }).join('')}</div>`;
+    const showFree = dayFull ? '' : ui.account ? free.map(freeCard).join('') : (free.length ? `<div class="free-sum">${free.length} créneaux libres</div>` : '');
     return `<div class="col ${day === today ? 'today' : ''} ${day < today ? 'past' : ''}"><div class="col-head"><div><span>${esc(dayName(day, { weekday: 'short' }))}</span><b>${Number(day.slice(8))}</b></div></div>
-      ${fillBar(day)}${hoursBox}${items.map(i => card(i, true)).join('')}${showFree}${!items.length && !free.length ? '<div class="free-sum">rien ce jour</div>' : ''}</div>`;
+      ${fillBar(day)}${perAcc}${hoursBox}${items.map(i => card(i, true)).join('')}${showFree}${!items.length && !free.length ? '<div class="free-sum">rien ce jour</div>' : ''}</div>`;
   }).join('')}</div>`;
 }
 
