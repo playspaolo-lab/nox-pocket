@@ -7,7 +7,7 @@ const hm = (iso, tz = NY) => new Intl.DateTimeFormat('fr-FR', { timeZone: tz, ho
 const nyDay = d => new Intl.DateTimeFormat('en-CA', { timeZone: NY, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
 const addDays = (day, n) => { const d = new Date(`${day}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 const dayName = (day, opts) => new Intl.DateTimeFormat('fr-FR', { timeZone: 'UTC', ...opts }).format(new Date(`${day}T12:00:00Z`));
-const COLORS = { cy: '#e64980', lou: '#1c7ed6', sasha: '#f59f00', kai: '#37b24d' };
+const COLORS = { cy: '#e64980', lou: '#1c7ed6', sasha: '#f59f00', kai: '#37b24d', james: '#e8590c' };
 const KIND = { remix: 'remix', new: 'nouvelle', story: 'story' };
 const hookTxt = h => h ? `${h.id ? '[' + h.id + '] ' : ''}${h.before} → ${h.after}` : '';
 const api = (path, body) => fetch('/api/' + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) }).then(r => r.json());
