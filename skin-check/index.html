@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Free skin check</title>
+<meta name="description" content="4 questions, a routine for tonight. A skin coach, not a doctor.">
+<meta name="theme-color" content="#ffffff">
+<style>
+@font-face{font-family:"IS";src:url(fonts/InstrumentSerif-Regular.ttf)}
+@font-face{font-family:"IS";font-style:italic;src:url(fonts/InstrumentSerif-Italic.ttf)}
+@font-face{font-family:"SS";src:url(fonts/SCSourceSans-Regular.ttf)}
+@font-face{font-family:"SS";font-weight:600;src:url(fonts/SCSourceSans-SemiBold.ttf)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#fff;color:#111;font-family:"SS",-apple-system,sans-serif}
+main{max-width:480px;margin:0 auto;height:100%;position:relative;overflow:hidden}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 20px) 22px calc(env(safe-area-inset-bottom) + 18px);
+  opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .45s ease,transform .55s cubic-bezier(.2,.8,.2,1);overflow-y:auto}
+.screen.on{opacity:1;transform:none;pointer-events:auto}
+.screen.off{opacity:0;transform:translateY(-8px)}
+.screen.on>*{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+.screen.on>*:nth-child(2){animation-delay:.06s}.screen.on>*:nth-child(3){animation-delay:.12s}.screen.on>*:nth-child(4){animation-delay:.18s}.screen.on>*:nth-child(5){animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.screen,.screen.on>*{transition:opacity .2s;animation:none;transform:none!important}}
+h1,h2{font-family:"IS",Georgia,serif;font-weight:400;margin:0;letter-spacing:-.01em}
+h1{font-size:46px;line-height:1}h2{font-size:36px;line-height:1.04}
+em{font-style:italic}
+.sub{color:#737373;font-size:16px;margin-top:8px}
+.fill{flex:1}
+.btn{display:block;width:100%;height:56px;border:0;border-radius:28px;background:#111;color:#fff;font:600 17px "SS",sans-serif;cursor:pointer;transition:transform .15s,opacity .2s}
+.btn:active{transform:scale(.97)}.btn:disabled{opacity:.25}
+.btn.light{background:#fff;color:#111}
+.bar{height:3px;background:#ebe8e4;border-radius:2px;margin:6px 0 26px}.bar b{display:block;height:3px;background:#111;border-radius:2px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+/* entry */
+#s0{padding:0;color:#fff}
+#s0 .photo{position:absolute;inset:0;background:url(img/wall_wash.jpg) center/cover}
+#s0 .shade{position:absolute;inset:0;background:rgba(0,0,0,.22)} /* flat, even shade: no gradient, no hard edge */
+#s0 h1,#s0 .sub{text-shadow:0 1px 14px rgba(0,0,0,.35)}
+#s0 .text{position:relative;margin-top:auto;padding:0 22px calc(env(safe-area-inset-bottom) + 18px)}
+#s0 .sub{color:rgba(255,255,255,.88)}
+.fine{font-size:12px;color:#8a8a8a;text-align:center;margin-top:10px}
+#s0 .fine{color:rgba(255,255,255,.7)}
+/* answers */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.card{position:relative;height:148px;border-radius:18px;border:0;padding:0;overflow:hidden;background:#eee center/cover;cursor:pointer;transition:transform .15s}
+.card:active{transform:scale(.97)}
+.card span{position:absolute;left:12px;bottom:10px;color:#fff;font:600 15px "SS",sans-serif;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+.card::after{content:"";position:absolute;inset:0;border-radius:18px;box-shadow:inset 0 0 0 3px transparent;transition:box-shadow .2s}
+.card[aria-pressed=true]::after{box-shadow:inset 0 0 0 3px #111}
+.card i{position:absolute;top:10px;right:10px;width:24px;height:24px;border-radius:50%;background:#111;color:#fff;font:600 13px/24px "SS";font-style:normal;text-align:center;opacity:0;transform:scale(.4);transition:all .25s cubic-bezier(.3,1.6,.5,1)}
+.card[aria-pressed=true] i{opacity:1;transform:none}
+.list{margin-top:22px;display:flex;flex-direction:column;gap:10px}
+.opt{height:58px;border-radius:16px;border:1px solid #e4e1dd;background:#fff;text-align:left;padding:0 18px;font:17px "SS",sans-serif;color:#111;cursor:pointer;transition:all .2s}
+.opt:active{transform:scale(.98)}
+.opt[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
+.hint{font-size:13px;color:#8a8a8a;text-align:center;height:18px;margin-top:8px}
+/* result */
+.step{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid #ebe8e4;font-size:17px}
+.step small{display:block;color:#8a8a8a;font-size:14px;margin-top:2px}
+.step b{font-weight:400;color:#9a9a9a;font-size:15px}
+.note{font-size:14px;color:#737373;margin-top:14px;line-height:1.4}
+form{margin-top:22px}
+input[type=email]{width:100%;height:54px;border:1px solid #dcd8d4;border-radius:14px;padding:0 16px;font:17px "SS",sans-serif;margin:10px 0 12px;outline:none}
+input[type=email]:focus{border-color:#111}
+.done{font-size:16px;margin-top:20px}
+</style>
+</head>
+<body>
+<main>
+
+<section class="screen on" id="s0" aria-label="Start">
+  <div class="photo" role="img" aria-label="A woman washing her face at a bathroom sink"></div>
+  <div class="shade"></div>
+  <div class="text">
+    <h1>Free skin check.</h1>
+    <p class="sub">4 questions. A routine for tonight. No sign-up.</p>
+    <div style="height:22px"></div>
+    <button class="btn light" onclick="go(1)">Start</button>
+    <p class="fine">A skin coach, not a doctor.</p>
+  </div>
+</section>
+
+<section class="screen" id="s1" aria-label="Question 1 of 4">
+  <div class="bar"><b style="width:25%"></b></div>
+  <h2>Where does it show up?</h2>
+  <div class="grid" data-q="zones" data-multi>
+    <button class="card" style="background-image:url(img/sc_welcome.jpg)" data-v="cheeks"><span>Cheeks</span><i>✓</i></button>
+    <button class="card" style="background-image:url(img/sc_front.jpg)" data-v="chin"><span>Chin and jaw</span><i>✓</i></button>
+    <button class="card" style="background-image:url(img/wall_mid2.jpg)" data-v="forehead"><span>Forehead</span><i>✓</i></button>
+    <button class="card" style="background-image:url(img/an_brush.jpg)" data-v="body"><span>Back or chest</span><i>✓</i></button>
+  </div>
+  <div class="fill"></div>
+  <div><button class="btn" data-next="2" disabled>Next</button><p class="hint">Pick all that apply</p></div>
+</section>
+
+<section class="screen" id="s2" aria-label="Question 2 of 4">
+  <div class="bar"><b style="width:50%"></b></div>
+  <h2>How long has it been?</h2>
+  <div class="list" data-q="duration" data-auto="3">
+    <button class="opt" data-v="A few weeks">A few weeks</button>
+    <button class="opt" data-v="About 6 months">About 6 months</button>
+    <button class="opt" data-v="About a year">About a year</button>
+    <button class="opt" data-v="Over a year">Over a year</button>
+  </div>
+</section>
+
+<section class="screen" id="s3" aria-label="Question 3 of 4">
+  <div class="bar"><b style="width:75%"></b></div>
+  <h2>By midday, your skin is…</h2>
+  <div class="list" data-q="skin" data-auto="4">
+    <button class="opt" data-v="oily">Shiny all over</button>
+    <button class="opt" data-v="combo">Shiny in the T-zone</button>
+    <button class="opt" data-v="dry">Tight or dry</button>
+    <button class="opt" data-v="normal">Just normal</button>
+  </div>
+</section>
+
+<section class="screen" id="s4" aria-label="Question 4 of 4">
+  <div class="bar"><b style="width:100%"></b></div>
+  <h2>Anything we should know?</h2>
+  <p class="sub">It changes which products are safe.</p>
+  <div class="list" data-q="care" data-multi data-exclusive="none">
+    <button class="opt" data-v="pregnant">Pregnant or breastfeeding</button>
+    <button class="opt" data-v="meds">On acne medication</button>
+    <button class="opt" data-v="sensitive">Sensitive skin</button>
+    <button class="opt" data-v="none">None of these</button>
+  </div>
+  <div class="fill"></div>
+  <div><button class="btn" data-next="5" disabled>See my routine</button><p class="hint"></p></div>
+</section>
+
+<section class="screen" id="s5" aria-label="Your routine">
+  <p class="sub" id="lead" style="margin:6px 0 10px"></p>
+  <h2>Tonight, <em>do this.</em></h2>
+  <div id="steps" style="margin-top:18px"></div>
+  <p class="note" id="warn"></p>
+  <form id="f" onsubmit="return join(event)">
+    <p class="note" style="color:#111;font-size:16px;margin:0">Your full 12-week plan is in the app. Get it first.</p>
+    <input type="email" required placeholder="you@email.com" autocomplete="email" aria-label="Email">
+    <button class="btn">Send me the app</button>
+    <p class="fine">We keep your email and answers only to send you the app. No spam.</p>
+  </form>
+  <p class="fine" style="margin-top:18px">A skin coach, not a doctor. Painful lumps, fever or eye pain: see a doctor.</p>
+</section>
+
+</main>
+<script>
+const A = {};
+let cur = 0;
+function go(n) {
+  const a = document.getElementById('s' + cur), b = document.getElementById('s' + n);
+  a.classList.remove('on'); a.classList.add('off');
+  setTimeout(() => a.classList.remove('off'), 500);
+  if (n === 5) result();
+  b.classList.add('on'); cur = n;
+  history.replaceState(null, '', '#' + n);
+}
+document.querySelectorAll('[data-q]').forEach(group => {
+  const q = group.dataset.q, multi = group.hasAttribute('data-multi'), ex = group.dataset.exclusive;
+  const next = group.parentElement.querySelector('[data-next]');
+  group.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => {
+    const v = btn.dataset.v;
+    let s = new Set(A[q] || []);
+    if (!multi) s = new Set([v]);
+    else if (s.has(v)) s.delete(v);
+    else if (v === ex) s = new Set([v]);
+    else { s.delete(ex); s.add(v); }
+    A[q] = [...s];
+    group.querySelectorAll('button').forEach(o => o.setAttribute('aria-pressed', s.has(o.dataset.v)));
+    if (navigator.vibrate) navigator.vibrate(8);
+    if (next) next.disabled = s.size === 0;
+    if (group.dataset.auto) setTimeout(() => go(+group.dataset.auto), 350);
+  }));
+});
+document.querySelectorAll('[data-next]').forEach(b => b.addEventListener('click', () => go(+b.dataset.next)));
+
+// Same rules as the app's PlanEngine, cut down to tonight. Coach only: no diagnosis, no promise.
+function plan(a) {
+  const has = (q, v) => (a[q] || []).includes(v);
+  const preg = has('care', 'pregnant'), meds = has('care', 'meds'), sens = has('care', 'sensitive'), dry = (a.skin || [])[0] === 'dry';
+  const s = [['Gentle cleanser', '30 seconds, lukewarm water, fingertips only.']];
+  if (meds) s.push(['Nothing extra', 'Your doctor’s plan does the work. Keep the rest gentle.']);
+  else if (preg) s.push(['Azelaic acid', 'Thin layer. Ask your doctor or midwife first.']);
+  else if (sens) s.push(['Azelaic acid', 'Thin layer. Gentler on reactive skin.']);
+  else s.push(['Benzoyl peroxide 2.5%', 'Thin layer on the spots. It bleaches towels.']);
+  s.push(dry ? ['Moisturizer', 'Plain, no fragrance. Pat it on damp skin.'] : ['Light gel moisturizer', 'Even if your skin is oily.']);
+  if (has('zones', 'body') && !preg && !meds) s.push(['Back or chest', 'Benzoyl peroxide 5% body wash in the shower, 1 to 2 minutes, rinse.']);
+  return s;
+}
+function result() {
+  const d = (A.duration || [])[0];
+  document.getElementById('lead').textContent = d ? d + ' of breakouts. Here’s a start.' : 'Here’s a start.';
+  document.getElementById('steps').innerHTML = plan(A).map((x, i) =>
+    `<div class="step"><div>${x[0]}<small>${x[1]}</small></div><b>${i + 1}</b></div>`).join('');
+  document.getElementById('warn').textContent = (A.care || []).includes('pregnant')
+    ? 'No retinoids while pregnant or breastfeeding. Show this to your doctor or midwife.' : 'Try each new product on a small spot first.';
+}
+// Google Form of Paolo: 2 short-answer questions, "Email" and "Answers". Paste the form's /formResponse URL
+// and the two entry ids (Form, ⋮, Get pre-filled link). Empty = test mode, nothing is sent.
+const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSeBROWT9Janez45Xu8UNz5gKKkdLqfCpF8Nz3bJmZfATCQ2lw/formResponse',
+  ENTRY_EMAIL = 'entry.881298926', ENTRY_ANSWERS = 'entry.1464345412';
+function join(e) {
+  e.preventDefault();
+  const email = e.target.querySelector('input').value.trim();
+  if (FORM) {
+    const d = new FormData();
+    d.append(ENTRY_EMAIL, email);
+    d.append(ENTRY_ANSWERS, Object.entries(A).map(([k, v]) => k + ': ' + v.join(', ')).join(' | '));
+    fetch(FORM, { method: 'POST', mode: 'no-cors', body: d }).catch(() => {});
+  }
+  e.target.outerHTML = FORM ? '<p class="done">You\u2019re on the list. One email when the app is out.</p>'
+                            : '<p class="done">Thanks. Test page: nothing was sent yet.</p>';
+  return false;
+}
+</script>
+</body>
+</html>
