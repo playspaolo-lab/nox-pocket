@@ -76,7 +76,7 @@ input[type=email]:focus{border-color:#111}
     <p class="sub">4 questions. A routine for tonight. No sign-up.</p>
     <div style="height:22px"></div>
     <button class="btn light" onclick="go(1)">Start</button>
-    <p class="fine">A skin coach, not a doctor.</p>
+    <p class="fine">A skin coach, not a doctor. <a href="privacy.html" style="color:inherit">Privacy</a></p>
   </div>
 </section>
 
@@ -138,7 +138,7 @@ input[type=email]:focus{border-color:#111}
     <p class="note" style="color:#111;font-size:16px;margin:0">Your full 12-week plan is in the app. Get it first.</p>
     <input type="email" required placeholder="you@email.com" autocomplete="email" aria-label="Email">
     <button class="btn">Send me the app</button>
-    <p class="fine">We keep your email and answers only to send you the app. No spam.</p>
+    <p class="fine">Tapping sends us your email and answers, used only to send you the app. No spam. <a href="privacy.html" style="color:inherit">Privacy</a></p>
   </form>
   <p class="fine" style="margin-top:18px">A skin coach, not a doctor. Painful lumps, fever or eye pain: see a doctor.</p>
 </section>
@@ -147,11 +147,20 @@ input[type=email]:focus{border-color:#111}
 <script>
 const A = {};
 let cur = 0;
+// Anonymous funnel count in Paolo's "Skin check visits" Google Form: no cookie, no IP, no id. ?s=ig|tt tags the source.
+const SRC = new URLSearchParams(location.search).get('s') || '';
+function count(ev) {
+  if (location.hostname === 'localhost') return; // keep local tests out of the numbers
+  const d = new FormData(); d.append('entry.1049123827', ev + (SRC ? ' ' + SRC : ''));
+  fetch('https://docs.google.com/forms/d/e/1FAIpQLSfZDIs8VDEFnh1KLTTtosxekJK0OB_dc9KtU-dlEg6o5OxfFw/formResponse', { method: 'POST', mode: 'no-cors', body: d }).catch(() => {});
+}
+count('visit');
 function go(n) {
   const a = document.getElementById('s' + cur), b = document.getElementById('s' + n);
   a.classList.remove('on'); a.classList.add('off');
   setTimeout(() => a.classList.remove('off'), 500);
-  if (n === 5) result();
+  if (n === 1 && cur === 0) count('start');
+  if (n === 5) { result(); count('finish'); }
   b.classList.add('on'); cur = n;
   history.replaceState(null, '', '#' + n);
 }
